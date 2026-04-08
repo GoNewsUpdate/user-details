@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Intelligence Dashboard</title>
+  <meta name="description" content="Real-time visitor intelligence dashboard showing traffic source, device info, geo-location, network and system details." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+      </div>
+      <div>
+        <h1>User Intelligence</h1>
+        <p class="header-sub">Real-time visitor profile &amp; fingerprint</p>
+      </div>
+      <div class="live-badge">
+        <span class="pulse"></span>
+        LIVE
+      </div>
+    </header>
+
+    <!-- Loading state -->
+    <div id="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Gathering your session data…</p>
+    </div>
+
+    <!-- Dashboard grid -->
+    <div id="dashboard" class="dashboard" style="display:none">
+
+      <!-- Traffic Source -->
+      <section class="card card-wide" id="card-traffic">
+        <div class="card-header">
+          <div class="card-icon traffic-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 12h18M3 6h18M3 18h18"/>
+              <circle cx="18" cy="12" r="2" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <h2>Traffic Source</h2>
+          <span class="card-badge">Session</span>
+        </div>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Source</span>
+            <span class="info-value" id="traffic-source">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Medium</span>
+            <span class="info-value" id="traffic-medium">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Campaign</span>
+            <span class="info-value" id="traffic-campaign">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Referrer URL</span>
+            <span class="info-value info-mono small" id="traffic-referrer">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Landing Page</span>
+            <span class="info-value info-mono small" id="traffic-landing">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">UTM Term</span>
+            <span class="info-value" id="traffic-term">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">UTM Content</span>
+            <span class="info-value" id="traffic-content">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Channel</span>
+            <span class="info-value" id="traffic-channel">
+              <span class="channel-tag">—</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Device Information -->
+      <section class="card" id="card-device">
+        <div class="card-header">
+          <div class="card-icon device-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="5" y="2" width="14" height="20" rx="2"/>
+              <circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <h2>Device</h2>
+          <span class="card-badge">Hardware</span>
+        </div>
+        <div class="device-visual">
+          <div id="device-icon-big" class="device-big-icon">📱</div>
+          <div class="device-type-label" id="device-type-label">Mobile</div>
+        </div>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Device Type</span>
+            <span class="info-value" id="device-type">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Browser</span>
+            <span class="info-value" id="device-browser">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Browser Version</span>
+            <span class="info-value" id="device-browser-version">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Operating System</span>
+            <span class="info-value" id="device-os">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">OS Version</span>
+            <span class="info-value" id="device-os-version">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Screen Resolution</span>
+            <span class="info-value" id="device-screen">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Viewport</span>
+            <span class="info-value" id="device-viewport">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Color Depth</span>
+            <span class="info-value" id="device-color">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Pixel Ratio</span>
+            <span class="info-value" id="device-pixel">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Touch Support</span>
+            <span class="info-value" id="device-touch">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Geographic Location -->
+      <section class="card" id="card-geo">
+        <div class="card-header">
+          <div class="card-icon geo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+          </div>
+          <h2>Geographic Location</h2>
+          <span class="card-badge">IP-based</span>
+        </div>
+        <div class="geo-flag-row">
+          <div id="geo-flag" class="geo-flag">🌍</div>
+          <div>
+            <div class="geo-country" id="geo-country-name">Detecting…</div>
+            <div class="geo-city" id="geo-city-state">—</div>
+          </div>
+        </div>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">IP Address</span>
+            <span class="info-value info-mono" id="geo-ip">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Country</span>
+            <span class="info-value" id="geo-country">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">State / Region</span>
+            <span class="info-value" id="geo-state">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">City</span>
+            <span class="info-value" id="geo-city">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">ZIP / Postal</span>
+            <span class="info-value" id="geo-zip">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Latitude</span>
+            <span class="info-value info-mono" id="geo-lat">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Longitude</span>
+            <span class="info-value info-mono" id="geo-lon">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Timezone</span>
+            <span class="info-value" id="geo-timezone">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Currency</span>
+            <span class="info-value" id="geo-currency">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">ISP / Org</span>
+            <span class="info-value small" id="geo-isp">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Network & System -->
+      <section class="card" id="card-network">
+        <div class="card-header">
+          <div class="card-icon network-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/>
+            </svg>
+          </div>
+          <h2>Network &amp; System</h2>
+          <span class="card-badge">Live</span>
+        </div>
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">Connection Type</span>
+            <span class="info-value" id="net-type">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Effective Speed</span>
+            <span class="info-value" id="net-speed">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Downlink</span>
+            <span class="info-value" id="net-downlink">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Round Trip Time</span>
+            <span class="info-value" id="net-rtt">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Data Saver</span>
+            <span class="info-value" id="net-datasaver">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Online Status</span>
+            <span class="info-value" id="net-online">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Language</span>
+            <span class="info-value" id="sys-lang">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Languages</span>
+            <span class="info-value small" id="sys-langs">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">CPU Cores</span>
+            <span class="info-value" id="sys-cpu">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Device Memory</span>
+            <span class="info-value" id="sys-memory">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Platform</span>
+            <span class="info-value" id="sys-platform">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Cookies Enabled</span>
+            <span class="info-value" id="sys-cookies">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">JS Enabled</span>
+            <span class="info-value" id="sys-js">✅ Yes</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Do Not Track</span>
+            <span class="info-value" id="sys-dnt">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Local Time</span>
+            <span class="info-value" id="sys-time">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">UTC Offset</span>
+            <span class="info-value" id="sys-utcoffset">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- User Agent -->
+      <section class="card card-wide" id="card-ua">
+        <div class="card-header">
+          <div class="card-icon ua-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <path d="M7 8h10M7 12h7M7 16h5"/>
+            </svg>
+          </div>
+          <h2>User Agent String</h2>
+          <button class="copy-btn" id="copy-ua-btn" onclick="copyUA()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            Copy
+          </button>
+        </div>
+        <div class="ua-box">
+          <pre id="ua-string" class="ua-text">Loading…</pre>
+        </div>
+        <div class="ua-parsed" id="ua-parsed-grid"></div>
+      </section>
+
+    </div><!-- /dashboard -->
+
+    <footer class="footer">
+      <p>Data collected client-side only · No logs stored · Refreshes on each visit</p>
+      <p id="footer-time"></p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
